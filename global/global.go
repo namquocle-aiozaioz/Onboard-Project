@@ -20,16 +20,16 @@ func Run() {
 
 	db, err := database.NewPostgres(&cfg.Database)
 	if err != nil {
-		log.Fatal().Err(err).Msg("db connect failed")
+		logger.Log.Fatal().Err(err).Msg("db connect failed")
 	}
 
 	r := router.SetupRouter(db)
 
 	addr := fmt.Sprintf(":%d", cfg.Connection.Port)
 
-	log.Info().Msgf("server started at %s", addr)
+	logger.Log.Info().Msgf("server started at %s", addr)
 
 	if err := r.Run(addr); err != nil {
-		log.Fatal().Err(err).Msg("server failed")
+		logger.Log.Fatal().Err(err).Msg("server failed")
 	}
 }
